@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<Style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 220px;
+    background-color: #1e2a38;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background-color: #324a63;
+}
+
+
+.contenido {
+    flex: 1;
+    padding: 50px;
+}
+
+.contenido h1 {
+    color: #1e2a38;
+}
+
+.info-box {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+}
+
+
+footer {
+    background-color: #1e2a38;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sidebar nav a {
+        margin: 5px 0;
+    }
+
+    .contenido {
+        padding: 30px 20px;
+        text-align: center;
+    }
+}
+</Style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Formularios - Karlos Angeles</title>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Menú</h2>
+        <nav>
+            <a href="admision.html">Admisión</a>
+            <a href="medico.html">Medico</a>
+            <a href="inscripcion.html">Inscripción</a>
+            <a href="forpermit.html">For permit</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+        <h1>Proyecto de Formularios</h1>
+        <p>Seleccione un formulario desde el menú lateral.</p>
+
+        <div class="info-box">
+            <h3>Descripción</h3>
+            <p>
+                Este proyecto contiene diferentes formularios desarrollados 
+                utilizando HTML y CSS, aplicando buenas prácticas de diseño 
+                y estructura web.
+            </p>
+        </div>
+    </main>
+
+</div>
+
+<footer>
+    ©️ 2026 - By Karlos Angeles
+</footer>
+
+
+</body>
+</html>

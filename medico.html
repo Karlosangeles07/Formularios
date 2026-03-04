@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulario Médico</title>
+
+  <style>
+    :root{
+      --mint:#d9ece5;
+      --teal:#144bac;
+      --teal-dark:#0d2785;
+      --text:#1f1f1f;
+      --muted:#232a85;
+      --paper:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:#f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+    }
+
+
+    .sheet{
+      width:min(920px, 95vw);
+      margin:28px auto;
+      background:var(--paper);
+      box-shadow:0 12px 28px rgba(0,0,0,.10);
+      position:relative;
+      overflow:hidden;
+      padding-bottom:0;
+    }
+
+
+    .topbar{
+      background:var(--mint);
+      padding:18px 22px 16px;
+      text-align:center;
+      position:relative;
+    }
+
+    .topbar .tiny{
+      font-size:13px;
+      color:#1b2c97;
+      margin:0 0 10px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+    }
+
+    .icon{
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg, #062e84, #7ad7c6);
+      position:relative;
+    }
+    .icon:before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      background:#ffffffcc;
+    }
+    .icon:after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      left:10px;
+      top:10px;
+      background:#0f6e60;
+      opacity:.8;
+    }
+
+    h1{
+      margin:0;
+      font-size:44px;
+      letter-spacing:1px;
+      color:#193474;
+      font-weight:900;
+      line-height:1;
+      text-transform:uppercase;
+    }
+    h2{
+      margin:6px 0 0;
+      font-size:22px;
+      letter-spacing:1px;
+      color:#3360ae;
+      font-weight:700;
+      text-transform:uppercase;
+    }
+
+  
+    .watermark{
+      position:absolute;
+      inset:120px 0 90px 0;
+      pointer-events:none;
+      opacity:.08;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .watermark svg{
+      width:min(560px, 80%);
+      height:auto;
+    }
+
+
+    .content{
+      padding:26px 56px 22px;
+      position:relative;
+      z-index:1;
+    }
+
+  
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+      margin:10px 0 12px;
+    }
+    .section-head h3{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color:#2f2f2f;
+    }
+    .section-head .line{
+      height:4px;
+      background:var(--teal);
+      flex:1;
+      border-radius:2px;
+      transform:translateY(-2px);
+    }
+
+ 
+    .fields{
+      margin-top:8px;
+      max-width:720px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      align-items:center;
+      gap:16px;
+      padding:8px 0;
+      font-size:16px;
+    }
+    .row b{
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight:700;
+    }
+    .blank{
+      height:22px;
+      border-bottom:1px solid rgba(0,0,0,.35);
+    }
+
+
+    .sex{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+    .sex label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .sex input{ display:none; }
+    .sex .box{
+      width:18px;
+      height:18px;
+      background:#cfe3de;
+      border:1px solid rgba(0,0,0,.12);
+    }
+    .sex input:checked + .box{
+      outline:2px solid rgba(42,165,143,.35);
+      outline-offset:2px;
+      background:#bfe1d9;
+    }
+
+
+    .visit-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:18px;
+    }
+    .visit-head .left{
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+      flex:1;
+    }
+    .visit-head .right-note{
+      font-family: "Times New Roman", Georgia, serif;
+      color:#2f2f2f;
+      font-size:16px;
+      white-space:nowrap;
+      margin-bottom:2px;
+    }
+    .visit-lines{
+      margin-top:10px;
+      max-width:720px;
+    }
+    .dline{
+      height:22px;
+      border-bottom:2px dotted rgba(0,0,0,.25);
+      margin:10px 0;
+    }
+
+
+    .mt-24{ margin-top:24px; }
+
+
+    .vertical{
+      position:absolute;
+      right:-92px;
+      top:50%;
+      transform:translateY(-50%) rotate(90deg);
+      font-size:12px;
+      letter-spacing:1.3px;
+      color:#6a6a6a;
+      opacity:.8;
+      white-space:nowrap;
+      z-index:2;
+      pointer-events:none;
+    }
+
+
+    .sign-area{
+      margin-top:34px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      max-width:720px;
+    }
+    .date-text{
+      font-family: "Times New Roman", Georgia, serif;
+      font-size:18px;
+      color:#2a2a2a;
+    }
+    .sig{
+      width:290px;
+      text-align:center;
+      color:#2a2a2a;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+    .sig .sigline{
+      border-bottom:2px solid rgba(0,0,0,.55);
+      height:20px;
+      margin-bottom:6px;
+    }
+
+
+    .footer{
+      background:var(--mint);
+      padding:18px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .footer .left{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .footer .site{
+      font-weight:900;
+      letter-spacing:.6px;
+      color:#2f3e3d;
+      font-size:22px;
+    }
+    .footer .handle{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#2f3e3d;
+      font-size:14px;
+    }
+    .ig{
+      width:18px; height:18px;
+      border-radius:4px;
+      background:var(--teal);
+      display:inline-block;
+      position:relative;
+    }
+    .ig:after{
+      content:"";
+      position:absolute;
+      width:7px; height:7px;
+      border:2px solid #fff;
+      border-radius:50%;
+      left:4px; top:4px;
+    }
+
+    .logo-box{
+      width:70px;
+      height:70px;
+      border:2px dashed rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-weight:900;
+      color:#2f3e3d;
+      background:#ffffff66;
+    }
+
+    @media (max-width: 820px){
+      .content{ padding:22px 18px; }
+      .row{ grid-template-columns:1fr; gap:8px; }
+      .blank{ width:100%; }
+      .sign-area{ flex-direction:column; align-items:flex-start; gap:18px; }
+      .sig{ width:100%; text-align:left; }
+      .vertical{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="sheet">
+    <div class="topbar">
+      <p class="tiny"></p>
+
+      <div class="brand">
+        <div class="icon" aria-hidden="true"></div>
+        <div>
+          <h1>FORMULARIO MÉDICO</h1>
+          <h2>CENTRO MÉDICO VISTA DEL JARDIN</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="watermark" aria-hidden="true">
+    
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 18c10 22 10 44 0 66-10-22-10-44 0-66Z" fill="#000"/>
+        <rect x="92" y="40" width="16" height="190" rx="8" fill="#000"/>
+        <path d="M48 98c18-22 54-26 52-44-2-18-32-16-42 0 18-2 26 14 14 22-14 10-34 12-44 22 6 16 28 18 46 10-12 14-36 14-50 2-10-10-6-26 24-34Z" fill="#000"/>
+        <path d="M152 98c-18-22-54-26-52-44 2-18 32-16 42 0-18-2-26 14-14 22 14 10 34 12 44 22-6 16-28 18-46 10 12 14 36 14 50 2 10-10 6-26-24-34Z" fill="#000"/>
+        <circle cx="100" cy="152" r="44" fill="none" stroke="#000" stroke-width="14"/>
+      </svg>
+    </div>
+
+    <div class="vertical" aria-hidden="true">Plantilla de Formulario Médico</div>
+
+    <section class="content">
+  
+      <div class="section-head">
+        <h3>INFORMACIÓN DEL PACIENTE</h3>
+        <div class="line"></div>
+      </div>
+
+      <div class="fields">
+        <div class="row"><b>Nombre y Apellidos:</b> <div class="blank"></div></div>
+        <div class="row"><b>Fecha de Nacimiento:</b> <div class="blank"></div></div>
+        <div class="row"><b>Dirección:</b> <div class="blank"></div></div>
+        <div class="row"><b>Teléfono:</b> <div class="blank"></div></div>
+
+        <div class="row">
+          <b>Sexo:</b>
+          <div class="sex">
+            <label>
+              <input type="checkbox" />
+              <span class="box" aria-hidden="true"></span>
+              <span>Masculino</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span class="box" aria-hidden="true"></span>
+              <span>Femenino</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span class="box" aria-hidden="true"></span>
+              <span>Otro</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row"><b>Código Postal:</b> <div class="blank"></div></div>
+        <div class="row"><b>Correo Electrónico:</b> <div class="blank"></div></div>
+      </div>
+
+      <!-- MOTIVO -->
+      <div class="visit-head">
+        <div class="left">
+          <div class="section-head" style="margin:0; flex:1;">
+            <h3>MOTIVO DE LA VISITA</h3>
+            <div class="line"></div>
+          </div>
+        </div>
+        <div class="right-note">Describir los síntomas o el motivo de esta visita</div>
+      </div>
+
+      <div class="visit-lines" aria-label="Líneas para describir el motivo">
+        <div class="dline"></div>
+        <div class="dline"></div>
+        <div class="dline"></div>
+        <div class="dline"></div>
+      </div>
+
+   
+      <div class="section-head mt-24">
+        <h3>INFORMACIÓN DEL SEGURO</h3>
+        <div class="line"></div>
+      </div>
+
+      <div class="fields">
+        <div class="row"><b>Seguro Proveniente:</b> <div class="blank"></div></div>
+        <div class="row"><b>Número de Póliza:</b> <div class="blank"></div></div>
+      </div>
+
+    
+      <div class="section-head mt-24">
+        <h3>INFORMACIÓN DE CONTACTO EN CASO DE EMERGENCIA</h3>
+        <div class="line"></div>
+      </div>
+
+      <div class="fields">
+        <div class="row"><b>Nombre y Apellidos:</b> <div class="blank"></div></div>
+        <div class="row"><b>Número de Teléfono:</b> <div class="blank"></div></div>
+        <div class="row"><b>Email:</b> <div class="blank"></div></div>
+      </div>
+
+
+      <div class="sign-area">
+        <div class="date-text">Mes, 10, 2029</div>
+        <div class="sig">
+          <div class="sigline" aria-hidden="true"></div>
+          <div>Nombre y Apellidos</div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class="footer">
+      <div class="left">
+        <div class="site">WWW.YOURWEBHERE.COM</div>
+        <div class="handle"><span class="ig" aria-hidden="true"></span> @tuperfilaqui</div>
+      </div>
+
+      <div class="logo-box">TU<br>LOGO</div>
+    </footer>
+  </main>
+</body>
+</html>

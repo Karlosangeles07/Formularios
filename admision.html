@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulario de Admisión</title>
+
+  <style>
+    :root{
+      --teal:#092251;         
+      --teal-dark:#30b0c7;
+      --peach:#326ccf;        
+      --cream:#0e6884;       
+      --text:#2f2f2f;
+      --muted:#6b6b6b;
+      --line:#2c417a;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:#f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+    }
+
+    
+    .sheet{
+      width:min(920px, 94vw);
+      margin:32px auto;
+      background:#fff;
+      position:relative;
+      overflow:hidden;
+      padding:36px 46px 40px;
+      box-shadow:0 12px 28px rgba(0,0,0,.10);
+    }
+
+  
+    
+  
+
+   
+    .logo{
+      position:absolute;
+      right:60px;
+      top:34px;
+      width:90px;
+      height:90px;
+      border:2px dashed rgba(63,110,118,.55);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-weight:800;
+      color:var(--teal-dark);
+      line-height:1.1;
+      background:#fff;
+    }
+
+
+    .header{
+      padding-left:26px; 
+      padding-right:150px; 
+    }
+
+    .title{
+      margin:0;
+      font-size:56px;
+      line-height:0.95;
+      letter-spacing:1px;
+      color:var(--teal);
+      font-weight:300;
+      text-transform:uppercase;
+    }
+
+    .welcome{
+      margin:10px 0 4px;
+      font-size:22px;
+      color:#3c3c3c;
+    }
+    .sub{
+      margin:0 0 18px;
+      font-size:14px;
+      color:#6b6b6b;
+    }
+
+ 
+    .section-bar{
+      margin-top:10px;
+      background:var(--teal);
+      color:#fff;
+      padding:12px 16px;
+      font-size:18px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      width:78%;
+    }
+
+
+    .form{
+      margin-top:16px;
+      width:78%;
+    }
+
+    .field{
+      padding:16px 0 10px;
+      border-bottom:3px solid var(--line);
+    }
+
+    .label{
+      text-transform:uppercase;
+      letter-spacing:.6px;
+      font-weight:700;
+      color:var(--teal);
+      font-size:14px;
+      margin-bottom:8px;
+    }
+
+    .value{
+      font-size:18px;
+      color:#222;
+      padding:4px 0 2px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+    }
+
+
+    .box-input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:var(--cream);
+      height:38px;
+      padding:8px 10px;
+      font-size:16px;
+      border-radius:2px;
+    }
+
+
+    .sex-row{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      padding-top:8px;
+      color:#2d2d2d;
+      font-size:16px;
+    }
+    .sex-opt{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    .sex-opt input{ display:none; }
+    .sex-box{
+      width:18px; height:18px;
+      background:var(--cream);
+      border:1px solid #e3e1b8;
+    }
+    .sex-opt input:checked + .sex-box{
+      outline:2px solid rgba(63,110,118,.35);
+      outline-offset:2px;
+      background:#efeab5;
+    }
+
+
+    .field-block{
+      padding:18px 0 0;
+      border-bottom:none;
+    }
+    .wide-box{
+      margin-top:10px;
+    }
+
+¿
+    .pairs{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+    }
+    .pair .label{ margin-bottom:10px; }
+
+
+    .bottom{
+      margin-top:26px;
+      width:78%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:end;
+      gap:26px;
+    }
+
+    .note{
+      color:var(--teal-dark);
+      font-style:italic;
+      font-size:18px;
+      line-height:1.35;
+      max-width:360px;
+    }
+
+    .sign{
+      justify-self:end;
+      width:320px;
+      text-align:center;
+      color:var(--teal-dark);
+    }
+    .sign .line{
+      border-bottom:2px solid var(--teal-dark);
+      height:22px;
+      margin-bottom:8px;
+      opacity:.9;
+    }
+    .sign small{
+      font-size:14px;
+    }
+
+    @media (max-width: 860px){
+      .section-bar, .form, .bottom{ width:92%; }
+      .logo{ right:22px; }
+      .header{ padding-right:120px; }
+    }
+
+    @media (max-width: 640px){
+      .title{ font-size:42px; }
+      .grid-2, .pairs, .bottom{ grid-template-columns:1fr; }
+      .sign{ justify-self:start; width:100%; }
+      .bar-right{ height:34%; }
+      .web-vertical{ display:none; }
+      .header{ padding-right:0; }
+      .logo{ position:static; margin:18px 0 0 auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="sheet" aria-label="Formulario de Admisión">
+    <div class="bar-left" aria-hidden="true"></div>
+    <div class="bar-right" aria-hidden="true"></div>
+    <div class="web-vertical" aria-hidden="true">www.form.com</div>
+
+    <div class="logo">TU<br>LOGO</div>
+
+    <header class="header">
+      <h1 class="title">FORMULARIO<br>DE ADMISIÓN</h1>
+      <p class="welcome">¡Bienvenido al proceso de admisión!</p>
+      <p class="sub">Plantillas editables de Edit.org para crear un formulario de paciente o cliente</p>
+      <div class="section-bar">DATOS PERSONALES</div>
+    </header>
+
+    <main class="form">
+      <div class="field">
+        <div class="label">Nombre y apellidos</div>
+        <div class="value"></div>
+      </div>
+
+      <div class="field grid-2">
+        <div>
+          <div class="label">Fecha de nacimiento</div>
+          <div class="value"></div>
+        </div>
+
+        <div>
+          <div class="label"></div>
+          <div class="sex-row">
+            <label class="sex-opt">
+              <input type="radio" name="sexo" />
+              <span class="sex-box" aria-hidden="true"></span>
+              <span>Masculino</span>
+            </label>
+
+            <label class="sex-opt">
+              <input type="radio" name="sexo" />
+              <span class="sex-box" aria-hidden="true"></span>
+              <span>Femenino</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">Número de teléfono</div>
+        <div class="value"></div>
+      </div>
+
+      <div class="field-block">
+        <div class="label">Dirección</div>
+        <input class="box-input wide-box" type="text" />
+      </div>
+
+      <div class="pairs">
+        <div class="pair">
+          <div class="label">Ciudad</div>
+          <input class="box-input" type="text" />
+        </div>
+        <div class="pair">
+          <div class="label">Región</div>
+          <input class="box-input" type="text" />
+        </div>
+
+        <div class="pair">
+          <div class="label">Código postal</div>
+          <input class="box-input" type="text" />
+        </div>
+        <div class="pair">
+          <div class="label">País</div>
+          <input class="box-input" type="text" />
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="label">Correo electrónico</div>
+        <input class="box-input" type="email" />
+      </div>
+
+      <div class="bottom">
+        <div class="note">
+          Compruebe que el contenido del formulario contiene correctamente sus datos personales.
+        </div>
+
+        <div class="sign">
+          <div class="line" aria-hidden="true"></div>
+          <small>Firma/Fecha</small>
+        </div>
+      </div>
+    </main>
+  </section>
+</body>
+</html>

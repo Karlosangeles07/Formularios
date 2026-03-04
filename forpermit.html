@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Application For Permit</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f0f0f0;
+margin:0;
+}
+
+.container{
+width:900px;
+margin:auto;
+background:white;
+padding:30px;
+}
+
+
+header{
+background:#dd980f;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header span{
+color:#9b7516;
+}
+
+
+
+h3{
+background:hwb(40 4% 21%);
+color:white;
+padding:5px;
+margin-top:20px;
+}
+
+
+
+section{
+margin-top:20px;
+}
+
+.top{
+display:flex;
+gap:20px;
+}
+
+
+
+input{
+width:100%;
+padding:6px;
+margin-top:5px;
+margin-bottom:10px;
+border:1px solid #999;
+}
+
+.long{
+width:100%;
+}
+
+
+
+.apply{
+flex:2;
+}
+
+.identification{
+flex:1;
+}
+
+.photo{
+flex:1;
+border:2px solid #999;
+display:flex;
+align-items:center;
+justify-content:center;
+height:150px;
+font-weight:bold;
+}
+
+
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:15px;
+}
+
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+
+
+.bottom{
+display:flex;
+justify-content:space-between;
+margin-top:30px;
+}
+
+.signature input{
+width:200px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>APPLICATION <span>FOR PERMIT</span></h1>
+</header>
+
+<section class="top">
+
+<div class="apply">
+
+<h3>Applying For A</h3>
+
+<label><input type="checkbox"> Permit</label>
+<label><input type="checkbox"> ID Card</label>
+<label><input type="checkbox"> Renewal</label>
+<label><input type="checkbox"> Replacement</label>
+
+<h3>Your Personal</h3>
+
+<label>Full Last Name</label>
+<input type="text">
+
+<label>Full First Name</label>
+<input type="text">
+
+<label>Date of birth</label>
+<input type="text">
+
+<label>Nationality</label>
+<input type="text">
+
+</div>
+
+
+<div class="identification">
+
+<h3>Identification Information</h3>
+
+<label>Driver license?</label>
+<input type="checkbox"> Yes
+<input type="checkbox"> No
+
+<br><br>
+
+<label>Learner permit?</label>
+<input type="checkbox"> Yes
+<input type="checkbox"> No
+
+<br><br>
+
+<label>Non-driver ID Card?</label>
+<input type="checkbox"> Yes
+<input type="checkbox"> No
+
+</div>
+
+
+<div class="photo">
+PHOTO HERE
+</div>
+
+</section>
+
+
+<section>
+
+<h3>ID card number and Details</h3>
+
+<input type="text" class="long">
+
+<div class="grid">
+
+<div>
+<label>Date of Expiration</label>
+<input type="text">
+</div>
+
+<div>
+<label>Type of License</label>
+<input type="text">
+</div>
+
+<div>
+<label>Out-of-State License ID No</label>
+<input type="text">
+</div>
+
+</div>
+
+</section>
+
+
+<section class="grid2">
+
+<div>
+
+<h3>Your Personal Details</h3>
+
+<label>Height</label>
+<input type="text">
+
+<label>Eye color</label>
+<input type="text">
+
+<label>Email Address</label>
+<input type="text">
+
+<label>Status</label>
+
+<label><input type="checkbox"> Single</label>
+<label><input type="checkbox"> Married</label>
+<label><input type="checkbox"> Divorced</label>
+
+</div>
+
+
+<div>
+
+<h3>Contact Details</h3>
+
+<label>Home Phone No</label>
+<input type="text">
+
+<label>Mobile Phone No</label>
+<input type="text">
+
+<label>Fax No</label>
+<input type="text">
+
+<label>Work Phone No</label>
+<input type="text">
+
+</div>
+
+</section>
+
+
+<section>
+
+<h3>Social security number (SSN)</h3>
+
+<input type="text" class="long">
+
+</section>
+
+
+<section>
+
+<h3>Questions</h3>
+
+<p>1. Do you wear glasses or contact lenses?
+<input type="checkbox"> Yes
+<input type="checkbox"> No</p>
+
+<p>2. Do you have a physical or mental condition?
+<input type="checkbox"> Yes
+<input type="checkbox"> No</p>
+
+<p>3. Have you ever had a seizure?
+<input type="checkbox"> Yes
+<input type="checkbox"> No</p>
+
+</section>
+
+
+<section class="bottom">
+
+<div>
+<h4>Terms & Conditions</h4>
+<p>Improvement should be measured regularly and assessed.</p>
+</div>
+
+<div class="signature">
+
+<label>Signature:</label><br>
+<input type="text"><br>
+
+<label>Date:</label><br>
+<input type="text">
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+</html>

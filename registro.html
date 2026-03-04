@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulario de Registro (Gimnasio)</title>
+
+  <style>
+    :root{
+      --green:#349fe2;
+      --black:#121212;
+      --gray:#cfcfcf;
+      --soft:#f5f5f5;
+      --text:#1b1b1b;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:#efefef;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+    }
+
+
+    .sheet{
+      width:min(900px, 94vw);
+      margin:32px auto;
+      background:#fff;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 12px 28px rgba(0,0,0,.10);
+      padding:34px 38px 92px;
+    }
+
+
+    .dots{
+      position:absolute;
+      width:220px;
+      height:220px;
+      background:
+        radial-gradient(circle, rgba(0,0,0,.14) 22%, transparent 24%) 0 0 / 18px 18px;
+      opacity:.35;
+      pointer-events:none;
+    }
+    .dots.left{ left:-70px; top:110px; transform:rotate(10deg); }
+    .dots.right{ right:-70px; top:-40px; transform:rotate(10deg); opacity:.28; }
+
+
+    .chevrons{
+      position:absolute;
+      display:flex;
+      gap:10px;
+      pointer-events:none;
+    }
+    .chevrons.top{
+      left:42px;
+      top:36px;
+    }
+    .chevrons.bottom{
+      right:52px;
+      bottom:168px;
+      transform:rotate(90deg);
+    }
+    .chev{
+      width:44px;
+      height:44px;
+      border-right:14px solid var(--green);
+      border-top:14px solid var(--green);
+      transform:rotate(45deg);
+    }
+
+
+    .vertical{
+      position:absolute;
+      right:-88px;
+      top:50%;
+      transform:translateY(-50%) rotate(90deg);
+      font-size:12px;
+      letter-spacing:1.2px;
+      color:#6f6f6f;
+      opacity:.85;
+      white-space:nowrap;
+      pointer-events:none;
+    }
+
+
+    .topnote{
+      text-align:center;
+      font-size:13px;
+      color:#4b4b4b;
+      margin-top:6px;
+      margin-bottom:10px;
+    }
+
+    .bigtitle{
+      text-align:center;
+      font-weight:900;
+      letter-spacing:10px;
+      font-size:54px;
+      line-height:1.0;
+      margin:0;
+      color:var(--black);
+    }
+
+    .gym{
+      margin:22px auto 18px;
+      width:max-content;
+      background:var(--green);
+      color:#0c0c0c;
+      padding:12px 40px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      border-radius:2px;
+      box-shadow:0 6px 0 rgba(0,0,0,.08);
+    }
+
+
+    .form{
+      width:min(640px, 100%);
+      margin:16px auto 0;
+    }
+
+    .tag{
+      display:inline-block;
+      background:var(--black);
+      color:#fff;
+      padding:8px 14px;
+      font-weight:800;
+      letter-spacing:.6px;
+      font-size:13px;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns:210px 1fr;
+      align-items:center;
+      padding:11px 0;
+      border-bottom:2px solid #e7e7e7;
+    }
+
+    .lbl{
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      font-size:12px;
+      color:#1a1a1a;
+      opacity:.9;
+    }
+
+    .inputline{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      padding:6px 0;
+      font-size:14px;
+      border-bottom:0;
+    }
+
+
+    .gender{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      font-size:14px;
+    }
+    .gender label{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .gender input[type="radio"]{
+      width:16px; height:16px;
+      accent-color: var(--black);
+    }
+
+
+    .legal{
+      width:min(640px, 100%);
+      margin:28px auto 0;
+      color:#2a2a2a;
+      font-size:12px;
+      line-height:1.45;
+    }
+
+
+    .signwrap{
+      width:min(640px, 100%);
+      margin:26px auto 0;
+    }
+    .signrow{
+      display:grid;
+      grid-template-columns:110px 1fr;
+      align-items:center;
+      gap:14px;
+      margin:14px 0;
+    }
+    .signlbl{
+      font-weight:800;
+      text-transform:capitalize;
+      color:#1a1a1a;
+    }
+    .signline{
+      border-bottom:2px solid #bfbfbf;
+      height:18px;
+    }
+
+    .thanks{
+      width:min(640px, 100%);
+      margin:18px auto 0;
+      font-weight:900;
+      color:var(--green);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+ 
+    .bottom-bar{
+      position:absolute;
+      left:0; right:0;
+      bottom:0;
+      height:64px;
+      background:var(--black);
+      display:flex;
+      align-items:center;
+      padding-left:42px;
+    }
+    .bottom-bar .site{
+      color:#fff;
+      letter-spacing:8px;
+      font-weight:700;
+      font-size:12px;
+      text-transform:lowercase;
+      opacity:.95;
+    }
+
+   
+    .logo{
+      position:absolute;
+      right:64px;
+      bottom:0;
+      width:92px;
+      height:112px;
+      background:var(--green);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      border-left:6px solid rgba(0,0,0,.10);
+    }
+    .logo .box{
+      width:56px;
+      height:56px;
+      border:2px dashed rgba(0,0,0,.55);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-size:12px;
+      line-height:1.05;
+    }
+
+   
+    @media (max-width: 720px){
+      .sheet{ padding:26px 18px 96px; }
+      .bigtitle{ font-size:40px; letter-spacing:6px; }
+      .row{ grid-template-columns:160px 1fr; }
+      .chevrons.top{ left:18px; top:24px; }
+      .logo{ right:18px; }
+      .bottom-bar{ padding-left:18px; }
+      .bottom-bar .site{ letter-spacing:5px; }
+      .vertical{ display:none; }
+    }
+
+    @media (max-width: 520px){
+      .row{ grid-template-columns:1fr; gap:8px; }
+      .gender{ flex-wrap:wrap; gap:16px; }
+      .tag{ margin-bottom:6px; }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="sheet" aria-label="Formulario de Registro">
+    <div class="dots left" aria-hidden="true"></div>
+    <div class="dots right" aria-hidden="true"></div>
+
+    <div class="chevrons top" aria-hidden="true">
+      <div class="chev"></div>
+      <div class="chev"></div>
+      <div class="chev"></div>
+    </div>
+
+    <div class="chevrons bottom" aria-hidden="true">
+      <div class="chev"></div>
+      <div class="chev"></div>
+      <div class="chev"></div>
+    </div>
+
+    <div class="vertical" aria-hidden="true">Plantilla de Formulario de Registro</div>
+
+    <p class="topnote">Personaliza gratis un formulario de admisión con las plantillas editables de Edit.org</p>
+
+    <h1 class="bigtitle">FORMULARIO<br>DE REGISTRO</h1>
+
+    <div class="gym">NOMBRE DEL GIMNASIO</div>
+
+    <form class="form">
+      <span class="tag">Nombre</span>
+
+      <div class="row">
+        <div class="lbl">Género</div>
+        <div class="gender">
+          <label><input type="radio" name="genero"> Masculino</label>
+          <label><input type="radio" name="genero"> Femenino</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lbl">Edad</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Fecha de nacimiento</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Dirección</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Calle</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Ciudad</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Número de teléfono</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Código postal</div>
+        <input class="inputline" type="text" />
+      </div>
+
+      <div class="row">
+        <div class="lbl">Correo electrónico</div>
+        <input class="inputline" type="email" />
+      </div>
+    </form>
+
+    <div class="legal">
+      <p>
+        Mantenemos tus datos personales durante el tiempo necesario para cumplir con la finalidad por la cual
+        fueron recopilados, a menos que se requiera un período de retención más largo por obligaciones legales.
+        Tienes derecho a acceder, rectificar, suprimir, limitar el tratamiento y portar tus datos personales.
+        Puedes ejercer estos derechos contactándonos a través de (correo electrónico).
+      </p>
+    </div>
+
+    <div class="signwrap">
+      <div class="signrow">
+        <div class="signlbl">Fecha</div>
+        <div class="signline" aria-hidden="true"></div>
+      </div>
+      <div class="signrow">
+        <div class="signlbl">Firma</div>
+        <div class="signline" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="thanks">GRACIAS</div>
+
+    <div class="bottom-bar" aria-hidden="true">
+      <div class="site">www.yourwebhere.com</div>
+    </div>
+
+    <div class="logo" aria-label="Tu logo">
+      <div class="box">TU<br>LOGO</div>
+    </div>
+  </section>
+</body>
+</html>

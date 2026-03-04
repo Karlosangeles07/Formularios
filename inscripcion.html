@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario de Inscripción</title>
+
+  <style>
+    :root{
+      --vino:#3a7b42;
+      --vino-2:#34446e;
+      --gris:#5f5f5f;
+      --suave:#f3e3e3;
+      --papel:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:#f5f5f5;
+      font-family: "Georgia", "Times New Roman", serif;
+      color:#3a3a3a;
+    }
+
+
+    .sheet{
+      width:min(920px, 92vw);
+      margin:40px auto;
+      background:var(--papel);
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+      position:relative;
+      padding:28px 38px 34px 38px;
+      overflow:hidden;
+    }
+
+  
+    .left-bar{
+      position:absolute;
+      top:0; left:0;
+      height:100%;
+      width:64px;
+      background:var(--vino);
+    }
+
+ 
+    .menu-icon{
+      position:absolute;
+      top:66px;
+      left:18px;
+      width:26px;
+      height:22px;
+      display:grid;
+      gap:4px;
+    }
+    .menu-icon span{
+      height:3px;
+      background:#f6f2f2;
+      border-radius:2px;
+      opacity:.95;
+    }
+
+
+    .header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      padding-left:78px; /* deja espacio a la barra */
+      gap:18px;
+    }
+    .title{
+      margin:18px 0 8px;
+      font-size:34px;
+      letter-spacing:.5px;
+      color:var(--vino);
+      font-weight:700;
+      text-transform:uppercase;
+    }
+
+    .web{
+      margin-top:18px;
+      background:var(--vino);
+      color:#fff;
+      padding:8px 14px;
+      min-width:220px;
+      text-align:center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.4px;
+    }
+
+   
+    .vertical{
+      position:absolute;
+      right:-78px;
+      top:50%;
+      transform:translateY(-50%) rotate(90deg);
+      color:#6d6d6d;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size:13px;
+      letter-spacing:1.2px;
+      opacity:.75;
+      white-space:nowrap;
+    }
+
+ 
+    .content{
+      padding-left:78px;
+      margin-top:8px;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+
+    .field{
+      margin:18px 0 10px;
+    }
+    .label{
+      font-size:18px;
+      color:#4b4b4b;
+      margin-bottom:6px;
+    }
+
+  
+    .line-input{
+      width:100%;
+      border:none;
+      outline:none;
+      font-size:18px;
+      padding:6px 2px 8px;
+      border-bottom:2px solid var(--vino);
+      background:transparent;
+      font-family: "Georgia", "Times New Roman", serif;
+      color:#2f2f2f;
+    }
+    .line-input::placeholder{
+      color:#6b6b6b;
+      font-style:italic;
+    }
+
+
+    .subhead{
+      margin-top:26px;
+      font-size:18px;
+      color:#4b4b4b;
+      font-weight:700;
+    }
+
+    .membership{
+      display:flex;
+      gap:44px;
+      align-items:center;
+      margin:12px 0 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      color:#4a4a4a;
+      font-size:16px;
+    }
+    .check{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    .check input{ display:none; }
+    .box{
+      width:22px; height:22px;
+      background:var(--suave);
+      border:1px solid #0d0d5f;
+    }
+    .check input:checked + .box{
+      background:#040556;
+      border-color:#d6a4a4;
+      outline:2px solid rgba(123,58,63,.25);
+      outline-offset:2px;
+    }
+
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      margin-top:16px;
+    }
+
+
+    .row-line{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      align-items:end;
+      column-gap:16px;
+      margin-top:18px;
+    }
+    .row-line .row-label{
+      font-size:18px;
+      color:#4b4b4b;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .row-line .row-blank{
+      border-bottom:2px solid var(--vino);
+      height:26px;
+    }
+
+
+    .mini-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      margin-top:16px;
+    }
+    .mini-block .label{
+      font-size:18px;
+      margin-bottom:10px;
+    }
+    .boxes{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .mini-box{
+      width:20px; height:20px;
+      background:var(--suave);
+      border:1px solid #edd7d7;
+    }
+    .slash{
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight:800;
+      color:#2f2f2f;
+      margin:0 6px;
+      font-size:22px;
+      line-height:1;
+    }
+
+
+    .note{
+      margin:16px 0 0;
+      color:#5c5c5c;
+      font-style:italic;
+      font-size:15px;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+    .note + .note{ margin-top:8px; }
+
+    .footer{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin-top:26px;
+      gap:18px;
+    }
+    .logo{
+      width:86px;
+      height:86px;
+      border:2px dashed #9d9d9d;
+      display:grid;
+      place-items:center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight:800;
+      color:#3a3a3a;
+      font-size:14px;
+      line-height:1.05;
+      text-align:center;
+    }
+
+    .sign{
+      width:min(420px, 55%);
+      text-align:center;
+      font-family: Arial, Helvetica, sans-serif;
+      color:#3a3a3a;
+    }
+    .sign .sign-line{
+      border-bottom:2px solid var(--vino);
+      height:26px;
+      margin-bottom:6px;
+    }
+    .sign small{
+      font-size:13px;
+      font-weight:700;
+    }
+
+
+    @media (max-width: 720px){
+      .header, .content{ padding-left:66px; }
+      .left-bar{ width:54px; }
+      .grid-2, .mini-row{ grid-template-columns:1fr; }
+      .web{ min-width:180px; }
+      .title{ font-size:28px; }
+      .row-line{ grid-template-columns:1fr; row-gap:8px; }
+      .row-line .row-blank{ height:22px; }
+      .sign{ width:100%; }
+      .footer{ flex-direction:column; align-items:flex-start; }
+      .vertical{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="sheet" aria-label="Formulario de Inscripción">
+    <div class="left-bar" aria-hidden="true"></div>
+
+    <div class="menu-icon" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="vertical" aria-hidden="true">Plantilla de Formulario de Inscripción</div>
+
+    <header class="header">
+      <h1 class="title">FORMULARIO DE INSCRIPCIÓN</h1>
+      <div class="web">www.yourwebhere.com</div>
+    </header>
+
+    <main class="content">
+      <div class="field">
+        <div class="label"><strong>Solicitud de ingreso a :</strong></div>
+        <input class="line-input" type="text" placeholder="Tu texto aquí" />
+      </div>
+
+      <div class="field">
+        <div class="label"><strong>Director/Presidente</strong></div>
+        <input class="line-input" type="text" />
+      </div>
+
+      <div class="field">
+        <div class="subhead">Tipo de Afiliación</div>
+
+        <div class="membership" role="group" aria-label="Tipo de Afiliación">
+          <label class="check">
+            <input type="radio" name="afiliacion" />
+            <span class="box" aria-hidden="true"></span>
+            <span>Bronce</span>
+          </label>
+
+          <label class="check">
+            <input type="radio" name="afiliacion" />
+            <span class="box" aria-hidden="true"></span>
+            <span>Plata</span>
+          </label>
+
+          <label class="check">
+            <input type="radio" name="afiliacion" />
+            <span class="box" aria-hidden="true"></span>
+            <span>Oro</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="row-line">
+        <div class="row-label">Solicitantes / Titular de cuenta</div>
+        <div class="row-blank" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="label"><strong>Nombre de Pila</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="label"><strong>Dirección</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="label"><strong>Fecha de Nacimiento</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="label"><strong>Nationality</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+      </div>
+
+      <div class="mini-row">
+        <div class="mini-block">
+          <div class="label"><strong>Fecha de Nacimiento</strong></div>
+          <div class="boxes" aria-label="Fecha en casillas">
+            <span class="mini-box"></span>
+            <span class="mini-box"></span>
+
+            <span class="slash">/</span>
+
+            <span class="mini-box"></span>
+            <span class="mini-box"></span>
+
+            <span class="slash">/</span>
+
+            <span class="mini-box"></span>
+            <span class="mini-box"></span>
+          </div>
+        </div>
+
+        <div class="mini-block">
+          <div class="label"><strong>Código</strong></div>
+          <div class="boxes" aria-label="Código en casillas">
+            <span class="mini-box"></span><span class="mini-box"></span><span class="mini-box"></span>
+            <span class="mini-box"></span><span class="mini-box"></span><span class="mini-box"></span>
+            <span class="mini-box"></span><span class="mini-box"></span><span class="mini-box"></span>
+            <span class="mini-box"></span><span class="mini-box"></span><span class="mini-box"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="label"><strong>Sexo</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="label"><strong>Ciudad/País</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px;">
+        <div class="label"><strong>Correo Electrónico</strong></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-family:Arial,Helvetica,sans-serif; font-weight:800; color:#3b3b3b;">@</span>
+          <input class="line-input" type="email" style="flex:1;" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="label"><strong>Permiso de Conducir</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="label"><strong>Otro Número de Tarjeta</strong></div>
+          <input class="line-input" type="text" />
+        </div>
+      </div>
+
+      <p class="note"><strong>Compruebe que el contenido del formulario contenga correctamente sus datos personales.</strong></p>
+      <p class="note">Personaliza online un formulario de registro en Edit.org</p>
+
+      <div class="footer">
+        <div class="logo">TU<br/>LOGO</div>
+
+        <div class="sign">
+          <div class="sign-line" aria-hidden="true"></div>
+          <small>Firma/Fecha</small>
+        </div>
+      </div>
+    </main>
+  </section>
+</body>
+</html>
